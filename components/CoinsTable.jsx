@@ -9,14 +9,13 @@ const numberCell = `${cell} whitespace-nowrap text-right tabular-nums`;
 export default function CoinsTable({ coins }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-slate-700">
-      <table className="w-full min-w-[480px] border-collapse">
+      <table className="w-full min-w-[420px] border-collapse">
         <caption className="sr-only">
           Top 20 cryptocurrencies by market capitalization
         </caption>
 
         <thead className="bg-slate-800 text-sm text-slate-200">
           <tr>
-            <th scope="col" className={numberCell}>Rank</th>
             <th scope="col" className={`${cell} text-left`}>Asset</th>
             <th scope="col" className={numberCell}>Current Price</th>
             <th scope="col" className={numberCell}>24h Change (%)</th>
@@ -24,7 +23,7 @@ export default function CoinsTable({ coins }) {
         </thead>
 
         <tbody>
-          {coins.slice(0, 20).map((coin, index) => {
+          {coins.slice(0, 20).map((coin) => {
             const change = coin.price_change_percentage_24h;
             const changeColor =
               change > 0
@@ -36,14 +35,11 @@ export default function CoinsTable({ coins }) {
             return (
               <tr
                 key={coin.id}
-                className="border-b border-slate-800 transition-colors duration-150 last:border-b-0 hover:bg-slate-800"
+                className="border-b border-slate-800 last:border-b-0 hover:bg-slate-800/70"
               >
-                <td className={`${numberCell} text-slate-400`}>
-                  {coin.market_cap_rank ?? index + 1}
-                </td>
-
                 <th scope="row" className={`${cell} text-left font-medium`}>
                   <div className="flex items-center gap-3">
+                    {/* CoinGecko supplies the icon URL. The name is shown next to it. */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={coin.image}
@@ -60,13 +56,9 @@ export default function CoinsTable({ coins }) {
                     </div>
                   </div>
                 </th>
-
                 <td className={numberCell}>
-                  {coin.current_price == null
-                    ? "—"
-                    : usd.format(coin.current_price)}
+                  {coin.current_price == null ? "—" : usd.format(coin.current_price)}
                 </td>
-
                 <td className={`${numberCell} ${changeColor}`}>
                   {change == null
                     ? "—"
